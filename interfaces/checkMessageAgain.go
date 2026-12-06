@@ -47,11 +47,11 @@ func attemptMessage (m message){
 	// }
 	switch v:= m.(type){
 	case smsMessage :
-		fmt.Println("SMS printeddd %v",v.phoneNumber)
+		fmt.Printf("SMS printeddd %v\n",v.phoneNumber)
 	case emailMessage:
-		fmt.Println("Email printeddd %v",v.email)
+		fmt.Printf("Email printeddd %v\n",v.email)
 	case pushNotifs:
-		fmt.Println("Notiff printeddd %v",v.deviceToken)
+		fmt.Printf("Notiff printeddd %v\n",v.deviceToken)
 	default:
 		fmt.Println("Whats this my brothaaa")
 	}
