@@ -7,6 +7,9 @@ type smsMessage struct {
 type emailMessage struct{
 	email string
 }
+type pushNotifs struct{
+	deviceToken string
+}
 
 func (s smsMessage) sendMessage() bool{
 	if s.phoneNumber!=0{
@@ -24,17 +27,49 @@ func (s emailMessage) sendMessage() bool{
 	}
 }
 
+func (s pushNotifs) sendMessage() bool{
+	if s.deviceToken!=""{
+		return true
+	} else {
+		return false
+	}
+}
+
 type message interface {
 	sendMessage() bool
 }
 
 func attemptMessage (m message){
-	if m.sendMessage() {
-		fmt.Println("Yes, I can send this message!")
-	} else {
-		fmt.Println("No, I cannot send this message.")
+	// if m.sendMessage() {
+	// 	fmt.Println("Yes, I can send this message!")
+	// } else {
+	// 	fmt.Println("No, I cannot send this message.")
+	// }
+	switch v:= m.(type){
+	case smsMessage :
+		fmt.Println("SMS printeddd %v",v.phoneNumber)
+	case emailMessage:
+		fmt.Println("Email printeddd %v",v.email)
+	case pushNotifs:
+		fmt.Println("Notiff printeddd %v",v.deviceToken)
+	default:
+		fmt.Println("Whats this my brothaaa")
 	}
 }
+
+func inspect(x any) {
+	switch v := x.(type) {
+	case int:
+		fmt.Println("It's an integer:", v)
+	case string:
+		fmt.Println("It's a string:", v)
+	case smsMessage:
+		fmt.Println("It's an SMS struct with number:", v.phoneNumber)
+	default:
+		fmt.Printf("Something else: %v\n", v)
+	}
+}
+
 func main(){
 	mySmsMessage := smsMessage{
 		phoneNumber : 100,
@@ -54,4 +89,8 @@ func main(){
 	// }
 	attemptMessage(mySmsMessage)
 	attemptMessage(myEmailMessage)
+	inspect(11)
+	inspect("HEHEHE")
+	// inspect()
+	inspect(myEmailMessage)
 }
